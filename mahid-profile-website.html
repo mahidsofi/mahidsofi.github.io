@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mahid Ahmed Sofi — Data Analyst based in Bangalore. Python, SQL, MySQL, Excel and Google Sheets. Available immediately for remote work.">
+<link rel="icon" href="data:,">
+<title>Mahid Ahmed Sofi — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f4; --surface:#ffffff; --surface2:#e2eaee; --ink:#0c1a26; --muted:#4d6474;
+  --line:#c3d2da; --accent:#0b7a66; --accent-ink:#ffffff; --accent2:#d98a1f; --accent3:#2456a6;
+  --chip:#e6f0ec; --code-bg:#0c1a26; --code-ink:#d7e6de; --shadow:0 18px 40px rgba(12,26,38,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#08111b; --surface:#0f1e2d; --surface2:#142839; --ink:#e8f0f4; --muted:#9db4c2;
+    --line:#274155; --accent:#2ec4a6; --accent-ink:#06231c; --accent2:#f0ad4a; --accent3:#7aa7e8;
+    --chip:#12352e; --code-bg:#050d15; --code-ink:#cfe3d9; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.mark{width:36px;height:36px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;flex:none}
+.nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 11px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+@media(max-width:640px){.nav-links a{padding:10px 7px;font-size:13px}.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+   linear-gradient(var(--line) 1px,transparent 1px),
+   linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;background-position:center top}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent),var(--bg) 92%);pointer-events:none}
+.hero-in{position:relative;z-index:1;padding-top:64px;padding-bottom:52px;display:grid;grid-template-columns:1.5fr .9fr;gap:44px;align-items:end}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;padding-top:42px;padding-bottom:40px;gap:30px}}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+h1{font-size:clamp(44px,8.5vw,84px);line-height:.96;letter-spacing:-.035em;margin:20px 0 6px;font-weight:900}
+h1 .thin{display:block;color:var(--accent)}
+.role{font-family:"IBM Plex Mono",monospace;font-size:clamp(15px,2.4vw,19px);color:var(--muted);margin:14px 0 0}
+.role b{color:var(--ink)}
+.lede{font-size:clamp(16px,2.2vw,19px);max-width:56ch;color:var(--muted);margin:18px 0 0}
+.lede b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:14px;color:var(--muted)}
+.meta-row a{font-weight:700;color:var(--ink);text-decoration:none;padding:6px 0;display:inline-block}
+.meta-row a:hover{text-decoration:underline}
+
+/* hero card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.card h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.fact:first-of-type{border-top:0}
+.fact span{color:var(--muted)} .fact b{text-align:right}
+.spark{margin-top:16px}
+.spark svg{width:100%;height:auto;display:block}
+.spark figcaption{font-size:12px;color:var(--muted);margin-top:6px;font-family:"IBM Plex Mono",monospace}
+
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden}
+.ticker-in{display:flex;gap:0;white-space:nowrap;padding:13px 0;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600}
+.ticker-in span{padding:0 18px}
+.ticker-in i{color:var(--accent2);font-style:normal}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:15px}
+.sec-head h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;margin:0;font-weight:900}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:720px){.skill-grid{grid-template-columns:1fr}}
+.skill-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.skill-box h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+.skill-box p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.chip.alt{background:var(--surface2);border-color:var(--line)}
+
+/* projects */
+.project{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:14px}
+@media(max-width:640px){.project{grid-template-columns:1fr;gap:10px}}
+.project .idx{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;color:var(--accent2)}
+.project h3{margin:0 0 6px;font-size:20px;letter-spacing:-.015em}
+.project p{margin:0;color:var(--muted);max-width:62ch}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);white-space:nowrap}
+.project .tools{margin-top:14px}
+
+/* timeline */
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;display:grid;gap:30px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-item .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600}
+.tl-item h3{margin:4px 0 2px;font-size:19px}
+.tl-item p{margin:0;color:var(--muted)}
+
+/* github */
+.gh{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(24px,4vw,36px);display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+@media(max-width:720px){.gh{grid-template-columns:1fr}}
+.gh-mark{width:76px;height:76px;border-radius:20px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600}
+.gh h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.gh .handle{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;margin:2px 0 8px}
+.gh p{margin:0;color:var(--muted);max-width:58ch}
+.gh .chips{margin-top:14px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(28px,5vw,52px);margin:64px 0 24px}
+.contact h2{font-size:clamp(30px,5.5vw,52px);letter-spacing:-.03em;line-height:1.02;margin:0 0 14px;font-weight:900}
+.contact p{color:color-mix(in srgb,var(--bg) 72%,transparent);max-width:56ch;margin:0 0 26px;font-size:17px}
+.contact .btn{border-color:color-mix(in srgb,var(--bg) 45%,transparent);background:transparent;color:var(--bg)}
+.contact .btn.primary{background:var(--accent2);border-color:var(--accent2);color:#241503}
+footer{padding:26px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{font-weight:700;color:var(--ink);text-decoration:none;padding:6px 0;display:inline-block}
+.toast{position:fixed;left:50%;max-width:calc(100vw - 32px);text-align:center;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s ease;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="mark">MS</span><span>Mahid Ahmed Sofi</span></a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-in">
+  <div>
+    <span class="status"><span class="dot"></span> Available immediately · Remote</span>
+    <h1>Mahid Ahmed <span class="thin">Sofi</span></h1>
+    <p class="role"><b>DATA ANALYST</b> — Python · SQL · MySQL · Excel · Google Sheets</p>
+    <p class="lede">Final-year BCA student in Bangalore, turning messy data into <b>clean datasets, clear reports and charts people can act on</b>. Hands-on practice in data cleaning, exploratory analysis and reporting — and looking for a Data Analyst internship where I can prove it on real work.</p>
+    <div class="cta">
+      <a class="btn primary" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI3MDEwMTAyNDgwNSswNScwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI3MDEwMTAyNDgwNSswNScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoTWFoaWQgQWhtZWQgU29maSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDQgMCBSIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIzMTUKPj4Kc3RyZWFtCkdhdUhMPyRHOWYmcS8qMFcyRGYmMlVKbGUzOiwqVEhxYGFZXmdKcTJJODQpX1g7RlpKTWpFRyJSOiFdVGZtbUtSVGgyaWU3O1UvSWRdSGBNPkkpKV5EcWsyXC1OSTQocHQzJ2xHJHQiRFtUZHJhMk1CclJpbksvbU4sM2ZfYkEiPSduNjBfQ2ZrQHRsKl42YDIvYz4wSXMmMjwlMzJhR0VLK2ZTRl8/JV1FRSpDdEdoL01Ycyc5LTBMJF9dP0hZNlNBJlk9SDhZIlFUTD4yampPSVpbWT5aRzkiM2UjQ1tiOFhfRiYrRXNlOS01NS8+dVhCaTEiSS5iTGVbVEM0Yy9bJyxxbGQndEpEdUFTR0AoKDJuQj9VYSRcWkxpcUxCZlprb0RRK2tEOzk8QWdGXUlEZ1FvTnJxaGgwXU03SzsrQ2chJ0okJFdpQDVzYz48b0dVSGleSlI9Ij5iQ1U1SiswLktLNGlrU2EpL0FIRygpKVZrcCRYP1deaEpKa3N0P05qOj8mL19saDYjP3VSJFw8U0hyJF5ScE4hQl9xVHBDMV4jUF1zUipjRjRuP2Uoa1E4SFwoXShfR14yIjxRLSIuJ21mZ084TiJMaidGdThjZj9lPVUsXjstJyNTYD46LU5oXkguPylWSTY0a0laMkI7a0gqOSZlUV4mY2wmUysvSSVHUk9YRGA1LWQhSCFhVk4rcGMpcTUnc0xZN09pZGkzZWZmOUtFRC9hNCNFdEVWbj9gUD0rMl1SZTxwJDFPSTg0OHBCYURJcCpsVzY3OEJbQTAoNmc5VCVwVkF1JUVyPFM7RF9KWnFMKzQtLClWOllyZU1FRzlORkkrLG89XzZMIXVLRzpKPkBHQXEoSzVHWmtAUCQhQmRkQGdYYllPQlktI0dkWHRiZEZKRnBcPiZLOmBGSmlMaCFPZ0k3Nl5LLyhfMjJNRClVLVFTJl5EYUFSPSoiQ1ZqQilcWz5wWUNXIUloZl9BTD0iPi0kZlJlcHBQQCZTLW9rdCNPKSw9LkpcI0EvZCcrWDdTYXMiUS1CXFFASDE4SSdgL0kmT21zT19iTiJhOmdRN1ImNSdTMEZkPmlBPURAUEFGYixicjM5TS1tRmRyTDVDdWZfUExvbmBiaT90cSYnWCxAYVdKbjUxVT1PPDk5aVdEak90cyZjRXFPbGwjbHM6aFszbjxQQVkjRDEjXGFsNGVddWguU1NJaVY0WWxLNFhWRjExUl87Qj08b1pfXFo5VC4xUihnV1BBPkItY0BRPGJtIkUvOGs7KG4zU0s6bnIzOUJQTis2RUVabzJybEVeZ0FeKDJFKzhuJkNNL1skXVs8O2IsXHJuKFZza05xJWtbI28oQFojO19kNjVEbFhnSk1vJU1YQmszRFclKGFANSQvZiJcMComSWxqUihsS1smaUtcRkFBMWYhMzUpVl5aXHFRYGUlVyppISovYDVCaUNfR2Q9I1RUTDpcPlJAbz9uTmwkMmZKVWtkOkw+ak5sJ0YkNUkrP1dsJCxmLDg+VVshL2JUOSFhP2FQMFNiX2lTVChPdVZAMSVqMmZCMGBQcDovZVpDbk9FMFJMPSM9InIlQWUyNTgnbXU0IkZTTDZXZmMuTFl0Zy1HUlpBRmM/Ij86NGpfWzswSTFObj9AUzREREljMUYuaD1qaVQ/Y0xSQGQvMl5yMl1fTy4zW1xJIWxeVkk0ZHVvcjw9L0NzPz5Za0hGTm9UTkwuVU9mcitLOVxDVDE4LGQ2L288XyQsSzUxTGNpWFJwTDE8cls1VEliVTVNRy0uRElvS1VaUl5zVCMrQmUzTW02Sy1OKlJwVCU3WlI8N2s5JTF1SGpXUGI+UVw4aXJcTm1uT0JFN05JcnRNZSgoQUslKnUwLWElMl5YZ1ZFPiwtck88PT03WF4oXjUzOWxeX08iTSkyLEgyRVY3XTs3KjBHVGdeIyRyZiItQFU7LmswMEw+OSFbbyc/WUBBIWNYUHEoRCFwR2JgOlY7MF1KNzg2J2xwbF5NXj9cJFNcQUJrIz05ZilUR2cnU20iSCVJa2lcRnQ4LS0oZkxTZmE2WkZAQGFJOElcPytvTlApc21tSD8lNUFacXJZVWBmNG1sXyMsVCtrRGU3LC9ROz1WS3AnJjIvYjU/Izowc3EzXmkoUVVTKTVFPSc5IU9SLHRvMVJZS21baklLMURmK2ZeaV9GVTVhOVF0IjVAMEs7dTlePzkwWXVKI0JUaF87PGo4QiRyPEFzRkFKNzAxPCtaPFxcbWJeXj9KU3VEYGFfYyFQVEpvN089NWg+RkRxXzgvVnQmW0woIltQVDQrWEg5PD9QLWFCUztJYyItZlgnUEcodV4mdTYtQ29wMmErSnNlO1RkVCk8T1E4MTpeP1oxZ2ZURi1bXjZhdUpdOkMwVmEoRlpTcE9nZylrWU9hRDhqXTYrPlFCMEgiaDQlU19FKj1BSFlwIlA+LEo4O29ZckZTbGI8aEI2PmByckRnZjdwUUZjUnAvXG9TNU5bWWlgJ2hLSmhNQCFxUlc9bzdhcXE1bEgnXio8LlBgUltlJjRycDRHMUpJWTktM0ciTjxRP2MoV2NBNiRXYzBOMGVSYDZCSFBBKChLWWMiV0ZnLShLRTQ3ViItSSpYUDFucVFVL0MqY1w9X1FqV19hXzhrSHA4bHEkKzhOUDRebS9XQzUhLjE2O2goZWpMNFpzbDVkUWFOQyJCVjlWQWNYP2ljUXQqLmhRVHI9Xk5lazVqTUw/TklyJlAnI2plJjVYb01UcnBjIUkiQ1ozJG4zb0ZkXDQxLTRRTyxwKk5qKU4rczlDK1FuOV9GXkxPOXUmQz9YYmo3X209JjJgZEUpTkZMNDRob19sYmpra2FfK2ZEQSpNJlJSP0hJdHBGYD9MMVhSaERWQi5rNmpAQlJVRC9oayQ8MzVcR0AvYVlEZzZhaCghMUooTFgnImoidVJFY00wMmdHMlBYVSk3MyVOQm1dQW47cCJgaU0vWUFNRnNTSiY0KkdURElbWiU0XFA0TmJhTHVacyNaaGBOPXFJJ2poX2M4ZGQvLGg5WXJlR1JsXkJwY2hpJ2NBaH4+ZW5kc3RyZWFtCmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAzNTIKPj4Kc3RyZWFtCkdhdTEnXywlcmsocmJ0Qi8pSVAiVig1aFUmb1RDR00yQC1uQ2NtIVooLUFtVyg+KidxXXAoKlBbNiJeJUkkIio6Iz0hZ206I2FkKSI0ZWNhKVpsMXFIaWxzOCddZkZTMSlMKDU8Yj0xR1A/IjMpZFFHWlE9bUNDTi0hVF8xXGV0XDQvJz1oUEtKLyMsLyFUS05ZPUlocFAhUjJgYFw7OGhQMSRUQ25PXm51IVlVUkk7NFA2YXM2UjxfR1Y6WiNnZlNYWEEsViVuLkUhNzUlKERELTdrNidxXyJxR2xqTWptXipkYiZYJ2haKDY4UUNBTWZeYDMiQ21rOlw8bGVtKEIyTmAoVSkpZVphNi5XUCNrUi1XJlBiKjlpJWdvYl0mLWFnU0FWJzlOSGY7I1ImbVAvYytaPi1TP19ZPVEpQmk8Uy9gWnI0KFVFT2heYE9TZFVEK3MoRFsuR20uP201fj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNzI4IDAwMDAwIG4gCjAwMDAwMDA3OTYgMDAwMDAgbiAKMDAwMDAwMTA4NiAwMDAwMCBuIAowMDAwMDAxMTUxIDAwMDAwIG4gCjAwMDAwMDM1NTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NDgzZmEzMDE1NWM4OGM0M2NjZWQ0YjExNjRiODViMWE+PDQ4M2ZhMzAxNTVjODhjNDNjY2VkNGIxMTY0Yjg1YjFhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMQo+PgpzdGFydHhyZWYKNDAwMAolJUVPRgo=" download>↓ Download résumé</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mahidsofi" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/mahidsofi" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="btn ghost" type="button" id="copyEmail">Copy email</button>
+    </div>
+    <div class="meta-row">
+      <span>📍 Bangalore 560078</span>
+      <a href="mailto:mahid7350@gmail.com">mahid7350@gmail.com</a>
+      <a href="tel:+917019246439">+91 70192 46439</a>
+      <a href="https://github.com/mahidsofi" target="_blank" rel="noopener">github.com/mahidsofi</a>
+    </div>
+  </div>
+  <aside class="card" aria-label="At a glance">
+    <h2>At a glance</h2>
+    <div class="fact"><span>Studying</span><b>BCA, final year</b></div>
+    <div class="fact"><span>College</span><b>AMC Engineering College</b></div>
+    <div class="fact"><span>Looking for</span><b>Data Analyst internship</b></div>
+    <div class="fact"><span>Work mode</span><b>Remote · full-time</b></div>
+    <div class="fact"><span>Start date</span><b>Immediate</b></div>
+    <div class="fact"><span>Setup</span><b>Laptop + internet ready</b></div>
+    <figure class="spark" style="margin:16px 0 0">
+      <svg viewBox="0 0 320 92" role="img" aria-label="Decorative line chart rising across a grid">
+        <g stroke="var(--line)"><path d="M0 23H320M0 46H320M0 69H320M64 0V92M128 0V92M192 0V92M256 0V92"/></g>
+        <path d="M6 78 L58 66 L104 70 L152 48 L200 54 L248 30 L314 14" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="var(--accent2)"><circle cx="58" cy="66" r="4.5"/><circle cx="152" cy="48" r="4.5"/><circle cx="248" cy="30" r="4.5"/><circle cx="314" cy="14" r="5"/></g>
+      </svg>
+      <figcaption>clean → analyse → report → decide</figcaption>
+    </figure>
+  </aside>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+<main class="wrap">
+
+<section id="skills">
+  <div class="sec-head"><span class="no">01</span><h2>Skills</h2><p>Exactly what's on the résumé — no inflated claims, no tools I haven't used.</p></div>
+  <div class="skill-grid">
+    <div class="skill-box">
+      <h3>Programming</h3><p>Languages I write and query in.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C</span><span class="chip">C++</span><span class="chip alt">Basic Java</span></div>
+    </div>
+    <div class="skill-box">
+      <h3>Data analysis</h3><p>From raw rows to a summary someone can trust.</p>
+      <div class="chips"><span class="chip">Data Cleaning</span><span class="chip">Exploratory Data Analysis (EDA)</span><span class="chip">Data Management</span><span class="chip">Data Entry</span><span class="chip">Data Validation</span><span class="chip">Reporting</span><span class="chip">Dashboards (Excel / Sheets)</span><span class="chip">Data Visualization (Charts)</span></div>
+    </div>
+    <div class="skill-box">
+      <h3>Tools</h3><p>My everyday working set.</p>
+      <div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">Google Sheets</span><span class="chip">MySQL</span><span class="chip alt">Microsoft Word</span><span class="chip alt">Microsoft PowerPoint</span><span class="chip alt">PyCharm</span><span class="chip alt">IDLE</span></div>
+    </div>
+    <div class="skill-box">
+      <h3>Core concepts &amp; more</h3><p>Foundations, plus a creative side employers actually notice.</p>
+      <div class="chips"><span class="chip">OOP</span><span class="chip">Data Structures</span><span class="chip">Problem Solving</span><span class="chip">Analytical Thinking</span><span class="chip alt">Short-Form Video Editing</span><span class="chip alt">Content Creation</span><span class="chip alt">Social Media Marketing</span><span class="chip alt">Meta Ads</span><span class="chip alt">Google Ads</span><span class="chip alt">Digital Marketing</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><span class="no">02</span><h2>Practice projects</h2><p>Hands-on practice work — labelled honestly as practice, built to be ready for real datasets.</p></div>
+
+  <article class="project">
+    <div class="idx">P.01</div>
+    <div>
+      <h3>Data Cleaning &amp; Analysis Practice</h3>
+      <p>Cleaned and organised datasets in Excel / Google Sheets using formulas, filters, sorting, duplicate removal and summary tables to identify patterns and insights.</p>
+      <div class="chips tools"><span class="chip">Excel</span><span class="chip">Google Sheets</span><span class="chip alt">Formulas</span><span class="chip alt">Pivot-style summaries</span></div>
+    </div>
+    <span class="tag">SPREADSHEETS</span>
+  </article>
+
+  <article class="project">
+    <div class="idx">P.02</div>
+    <div>
+      <h3>SQL Practice</h3>
+      <p>Wrote MySQL queries using SELECT, WHERE, JOIN, GROUP BY, aggregate functions, constraints, primary keys and unique keys for data retrieval and analysis.</p>
+      <div class="chips tools"><span class="chip">MySQL</span><span class="chip">JOINs</span><span class="chip alt">GROUP BY</span><span class="chip alt">Constraints</span></div>
+    </div>
+    <span class="tag">DATABASES</span>
+  </article>
+
+  <article class="project">
+    <div class="idx">P.03</div>
+    <div>
+      <h3>Python Practice</h3>
+      <p>Used Python for basic data handling, logic building, problem solving and analytical tasks.</p>
+      <div class="chips tools"><span class="chip">Python</span><span class="chip alt">Data handling</span><span class="chip alt">Problem solving</span></div>
+    </div>
+    <span class="tag">PROGRAMMING</span>
+  </article>
+
+  <article class="project">
+    <div class="idx">→</div>
+    <div>
+      <h3>Where I want to apply this</h3>
+      <p>Business analytics, operations analytics, marketing analytics and reporting roles — including international remote opportunities, which I'm eligible for and highly interested in.</p>
+    </div>
+    <span class="tag">INTERESTS</span>
+  </article>
+</section>
+
+<section id="education">
+  <div class="sec-head"><span class="no">03</span><h2>Education</h2></div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="when">2024 — PRESENT</div>
+      <h3>Bachelor of Computer Applications (BCA)</h3>
+      <p>AMC Engineering College, Bangalore</p>
+    </div>
+    <div class="tl-item">
+      <div class="when">2022 — 2024 · FIRST CLASS</div>
+      <h3>Pre-University Course (PUC)</h3>
+      <p>SSMRV PU College, Bangalore</p>
+    </div>
+    <div class="tl-item">
+      <div class="when">2022 · FIRST CLASS</div>
+      <h3>Secondary School Leaving Certificate (SSLC)</h3>
+      <p>The Oxford Senior Secondary School, Bangalore</p>
+    </div>
+  </div>
+
+  <div class="skill-grid" style="margin-top:36px">
+    <div class="skill-box">
+      <h3>Languages</h3><p>Comfortable working across all four.</p>
+      <div class="chips"><span class="chip">English — Fluent</span><span class="chip">Hindi — Fluent</span><span class="chip alt">Kannada — Conversational</span><span class="chip alt">Urdu</span></div>
+    </div>
+    <div class="skill-box">
+      <h3>Availability</h3><p>Ready when the role is.</p>
+      <div class="chips"><span class="chip">Immediate start</span><span class="chip">Full-time</span><span class="chip">Remote work</span><span class="chip alt">Laptop + internet</span><span class="chip alt">International remote — eligible</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="sec-head"><span class="no">04</span><h2>GitHub</h2><p>Code, practice work and my profile README — all under the same handle as LinkedIn.</p></div>
+  <div class="gh">
+    <div class="gh-mark" aria-hidden="true">MS</div>
+    <div>
+      <h3>Mahid Ahmed Sofi on GitHub</h3>
+      <p class="handle">@mahidsofi</p>
+      <p>Data Analyst profile with skills, practice projects and education — Python, SQL/MySQL, Excel and Google Sheets.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip alt">MySQL</span><span class="chip alt">Data Cleaning</span><span class="chip alt">EDA</span></div>
+    </div>
+    <a class="btn primary" href="https://github.com/mahidsofi" target="_blank" rel="noopener">View GitHub profile ↗</a>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Have data that needs<br>making sense of?</h2>
+  <p>I'm looking for a Data Analyst internship — remote, full-time, and I can start immediately. The fastest way to reach me is email or LinkedIn.</p>
+  <div class="cta" style="margin-top:0">
+    <a class="btn primary" href="mailto:mahid7350@gmail.com?subject=Data%20Analyst%20opportunity%20for%20Mahid%20Ahmed%20Sofi">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/mahidsofi" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/mahidsofi" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA4IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI3MDEwMTAyNDgwNSswNScwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI3MDEwMTAyNDgwNSswNScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoTWFoaWQgQWhtZWQgU29maSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDQgMCBSIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIzMTUKPj4Kc3RyZWFtCkdhdUhMPyRHOWYmcS8qMFcyRGYmMlVKbGUzOiwqVEhxYGFZXmdKcTJJODQpX1g7RlpKTWpFRyJSOiFdVGZtbUtSVGgyaWU3O1UvSWRdSGBNPkkpKV5EcWsyXC1OSTQocHQzJ2xHJHQiRFtUZHJhMk1CclJpbksvbU4sM2ZfYkEiPSduNjBfQ2ZrQHRsKl42YDIvYz4wSXMmMjwlMzJhR0VLK2ZTRl8/JV1FRSpDdEdoL01Ycyc5LTBMJF9dP0hZNlNBJlk9SDhZIlFUTD4yampPSVpbWT5aRzkiM2UjQ1tiOFhfRiYrRXNlOS01NS8+dVhCaTEiSS5iTGVbVEM0Yy9bJyxxbGQndEpEdUFTR0AoKDJuQj9VYSRcWkxpcUxCZlprb0RRK2tEOzk8QWdGXUlEZ1FvTnJxaGgwXU03SzsrQ2chJ0okJFdpQDVzYz48b0dVSGleSlI9Ij5iQ1U1SiswLktLNGlrU2EpL0FIRygpKVZrcCRYP1deaEpKa3N0P05qOj8mL19saDYjP3VSJFw8U0hyJF5ScE4hQl9xVHBDMV4jUF1zUipjRjRuP2Uoa1E4SFwoXShfR14yIjxRLSIuJ21mZ084TiJMaidGdThjZj9lPVUsXjstJyNTYD46LU5oXkguPylWSTY0a0laMkI7a0gqOSZlUV4mY2wmUysvSSVHUk9YRGA1LWQhSCFhVk4rcGMpcTUnc0xZN09pZGkzZWZmOUtFRC9hNCNFdEVWbj9gUD0rMl1SZTxwJDFPSTg0OHBCYURJcCpsVzY3OEJbQTAoNmc5VCVwVkF1JUVyPFM7RF9KWnFMKzQtLClWOllyZU1FRzlORkkrLG89XzZMIXVLRzpKPkBHQXEoSzVHWmtAUCQhQmRkQGdYYllPQlktI0dkWHRiZEZKRnBcPiZLOmBGSmlMaCFPZ0k3Nl5LLyhfMjJNRClVLVFTJl5EYUFSPSoiQ1ZqQilcWz5wWUNXIUloZl9BTD0iPi0kZlJlcHBQQCZTLW9rdCNPKSw9LkpcI0EvZCcrWDdTYXMiUS1CXFFASDE4SSdgL0kmT21zT19iTiJhOmdRN1ImNSdTMEZkPmlBPURAUEFGYixicjM5TS1tRmRyTDVDdWZfUExvbmBiaT90cSYnWCxAYVdKbjUxVT1PPDk5aVdEak90cyZjRXFPbGwjbHM6aFszbjxQQVkjRDEjXGFsNGVddWguU1NJaVY0WWxLNFhWRjExUl87Qj08b1pfXFo5VC4xUihnV1BBPkItY0BRPGJtIkUvOGs7KG4zU0s6bnIzOUJQTis2RUVabzJybEVeZ0FeKDJFKzhuJkNNL1skXVs8O2IsXHJuKFZza05xJWtbI28oQFojO19kNjVEbFhnSk1vJU1YQmszRFclKGFANSQvZiJcMComSWxqUihsS1smaUtcRkFBMWYhMzUpVl5aXHFRYGUlVyppISovYDVCaUNfR2Q9I1RUTDpcPlJAbz9uTmwkMmZKVWtkOkw+ak5sJ0YkNUkrP1dsJCxmLDg+VVshL2JUOSFhP2FQMFNiX2lTVChPdVZAMSVqMmZCMGBQcDovZVpDbk9FMFJMPSM9InIlQWUyNTgnbXU0IkZTTDZXZmMuTFl0Zy1HUlpBRmM/Ij86NGpfWzswSTFObj9AUzREREljMUYuaD1qaVQ/Y0xSQGQvMl5yMl1fTy4zW1xJIWxeVkk0ZHVvcjw9L0NzPz5Za0hGTm9UTkwuVU9mcitLOVxDVDE4LGQ2L288XyQsSzUxTGNpWFJwTDE8cls1VEliVTVNRy0uRElvS1VaUl5zVCMrQmUzTW02Sy1OKlJwVCU3WlI8N2s5JTF1SGpXUGI+UVw4aXJcTm1uT0JFN05JcnRNZSgoQUslKnUwLWElMl5YZ1ZFPiwtck88PT03WF4oXjUzOWxeX08iTSkyLEgyRVY3XTs3KjBHVGdeIyRyZiItQFU7LmswMEw+OSFbbyc/WUBBIWNYUHEoRCFwR2JgOlY7MF1KNzg2J2xwbF5NXj9cJFNcQUJrIz05ZilUR2cnU20iSCVJa2lcRnQ4LS0oZkxTZmE2WkZAQGFJOElcPytvTlApc21tSD8lNUFacXJZVWBmNG1sXyMsVCtrRGU3LC9ROz1WS3AnJjIvYjU/Izowc3EzXmkoUVVTKTVFPSc5IU9SLHRvMVJZS21baklLMURmK2ZeaV9GVTVhOVF0IjVAMEs7dTlePzkwWXVKI0JUaF87PGo4QiRyPEFzRkFKNzAxPCtaPFxcbWJeXj9KU3VEYGFfYyFQVEpvN089NWg+RkRxXzgvVnQmW0woIltQVDQrWEg5PD9QLWFCUztJYyItZlgnUEcodV4mdTYtQ29wMmErSnNlO1RkVCk8T1E4MTpeP1oxZ2ZURi1bXjZhdUpdOkMwVmEoRlpTcE9nZylrWU9hRDhqXTYrPlFCMEgiaDQlU19FKj1BSFlwIlA+LEo4O29ZckZTbGI8aEI2PmByckRnZjdwUUZjUnAvXG9TNU5bWWlgJ2hLSmhNQCFxUlc9bzdhcXE1bEgnXio8LlBgUltlJjRycDRHMUpJWTktM0ciTjxRP2MoV2NBNiRXYzBOMGVSYDZCSFBBKChLWWMiV0ZnLShLRTQ3ViItSSpYUDFucVFVL0MqY1w9X1FqV19hXzhrSHA4bHEkKzhOUDRebS9XQzUhLjE2O2goZWpMNFpzbDVkUWFOQyJCVjlWQWNYP2ljUXQqLmhRVHI9Xk5lazVqTUw/TklyJlAnI2plJjVYb01UcnBjIUkiQ1ozJG4zb0ZkXDQxLTRRTyxwKk5qKU4rczlDK1FuOV9GXkxPOXUmQz9YYmo3X209JjJgZEUpTkZMNDRob19sYmpra2FfK2ZEQSpNJlJSP0hJdHBGYD9MMVhSaERWQi5rNmpAQlJVRC9oayQ8MzVcR0AvYVlEZzZhaCghMUooTFgnImoidVJFY00wMmdHMlBYVSk3MyVOQm1dQW47cCJgaU0vWUFNRnNTSiY0KkdURElbWiU0XFA0TmJhTHVacyNaaGBOPXFJJ2poX2M4ZGQvLGg5WXJlR1JsXkJwY2hpJ2NBaH4+ZW5kc3RyZWFtCmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAzNTIKPj4Kc3RyZWFtCkdhdTEnXywlcmsocmJ0Qi8pSVAiVig1aFUmb1RDR00yQC1uQ2NtIVooLUFtVyg+KidxXXAoKlBbNiJeJUkkIio6Iz0hZ206I2FkKSI0ZWNhKVpsMXFIaWxzOCddZkZTMSlMKDU8Yj0xR1A/IjMpZFFHWlE9bUNDTi0hVF8xXGV0XDQvJz1oUEtKLyMsLyFUS05ZPUlocFAhUjJgYFw7OGhQMSRUQ25PXm51IVlVUkk7NFA2YXM2UjxfR1Y6WiNnZlNYWEEsViVuLkUhNzUlKERELTdrNidxXyJxR2xqTWptXipkYiZYJ2haKDY4UUNBTWZeYDMiQ21rOlw8bGVtKEIyTmAoVSkpZVphNi5XUCNrUi1XJlBiKjlpJWdvYl0mLWFnU0FWJzlOSGY7I1ImbVAvYytaPi1TP19ZPVEpQmk8Uy9gWnI0KFVFT2heYE9TZFVEK3MoRFsuR20uP201fj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNzI4IDAwMDAwIG4gCjAwMDAwMDA3OTYgMDAwMDAgbiAKMDAwMDAwMTA4NiAwMDAwMCBuIAowMDAwMDAxMTUxIDAwMDAwIG4gCjAwMDAwMDM1NTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NDgzZmEzMDE1NWM4OGM0M2NjZWQ0YjExNjRiODViMWE+PDQ4M2ZhMzAxNTVjODhjNDNjY2VkNGIxMTY0Yjg1YjFhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMQo+PgpzdGFydHhyZWYKNDAwMAolJUVPRgo=" download>Download résumé</a>
+  </div>
+</div>
+
+<footer>
+  <span>Mahid Ahmed Sofi · Data Analyst · Bangalore</span>
+  <span><a href="mailto:mahid7350@gmail.com">mahid7350@gmail.com</a> · <a href="tel:+917019246439">+91 70192 46439</a> · <a href="https://github.com/mahidsofi" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/mahidsofi" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer=null;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600)}
+  function copy(text,msg){
+    function done(){show(msg)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done()}catch(e){show('Copy failed — select the text manually')}
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyEmail').addEventListener('click',function(){copy('mahid7350@gmail.com','Email copied — mahid7350@gmail.com')});
+  var words=['PYTHON','SQL','MYSQL','EXCEL','GOOGLE SHEETS','DATA CLEANING','EDA','REPORTING','DASHBOARDS','CHARTS','REMOTE','IMMEDIATE START'];
+  var html=words.concat(words).map(function(w){return '<span>'+w+'</span><i>◆</i>'}).join('');
+  document.getElementById('ticker').innerHTML=html;
+})();
+</script>
+</body>
+</html>
